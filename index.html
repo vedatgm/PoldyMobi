@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoldyMobi - Maaş Hesaplama 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-text">Poldy<span>Mobi</span></span>
+            </div>
+            <h1 class="title">Türkiye Maaş Hesaplama 2026</h1>
+            <p class="subtitle">Brüt'ten Net'e ve Net'ten Brüt'e güncel parametrelerle hızlı hesaplama</p>
+        </header>
+
+        <div class="calculator-grid">
+            <!-- Parameter Sidebar -->
+            <aside class="parameters-card">
+                <div class="card-header">
+                    <i data-lucide="settings"></i>
+                    <h2>2026 Parametreleri</h2>
+                </div>
+                <div class="parameter-list">
+                    <div class="parameter-item">
+                        <span class="label">Asgari Ücret (Brüt)</span>
+                        <span class="value">33.030,00 TL</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="label">SGK Taban</span>
+                        <span class="value">33.030,00 TL</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="label">SGK Tavan</span>
+                        <span class="value">297.270,00 TL</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="label">Gelir Vergisi Dilimleri</span>
+                        <div class="sub-list">
+                            <span>190.000 TL'ye kadar %15</span>
+                            <span>400.000 TL'ye kadar %20</span>
+                            <span>1.500.000 TL'ye kadar %27</span>
+                            <span>5.300.000 TL'ye kadar %35</span>
+                            <span>Üstü %40</span>
+                        </div>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="label">Damga Vergisi Oranı</span>
+                        <span class="value">0,00759</span>
+                    </div>
+                </div>
+                <div class="info-note">
+                    <i data-lucide="info"></i>
+                    <p>Asgari ücret üzerindeki gelir ve damga vergisi istisnaları hesaplamaya dahildir.</p>
+                </div>
+            </aside>
+
+            <!-- Main Calculator -->
+            <section class="calculator-card">
+                <div class="tabs">
+                    <button class="tab active" data-mode="grossToNet">Brüt → Net</button>
+                    <button class="tab" data-mode="netToGross">Net → Brüt</button>
+                    <button class="tab" data-mode="liste">📋 Liste</button>
+                </div>
+
+                <div class="input-section">
+                    <div class="input-group">
+                        <label id="inputLabel">Brüt Maaş (TL)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="salaryInput" placeholder="0,00" step="0.01">
+                            <span class="currency">TL</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="cumulativeGroup">
+                        <label>Kümülatif Vergi Matrahı (Opsiyonel)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="cumulativeInput" placeholder="0,00" step="0.01">
+                            <span class="currency">TL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section" id="results">
+                    <div class="main-result">
+                        <span class="result-label" id="resultLabel">NET ELE GEÇEN</span>
+                        <span class="result-value" id="finalResult">0,00 TL</span>
+                    </div>
+
+                    <div class="breakdown">
+                        <div class="breakdown-item">
+                            <span>SGK İşçi Payı (%14)</span>
+                            <span id="resSgk">0,00 TL</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>İşsizlik Sig. (%1)</span>
+                            <span id="resUnemployment">0,00 TL</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Gelir Vergisi</span>
+                            <span id="resIncomeTax">0,00 TL</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Damga Vergisi</span>
+                            <span id="resStampTax">0,00 TL</span>
+                        </div>
+                        <div class="breakdown-item highlight">
+                            <span>Vergi İstisnaları (Toplam)</span>
+                            <span id="resExemption" class="positive">+ 0,00 TL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Grid Section -->
+                <div class="monthly-grid-section" id="monthlyGridSection" style="display:none;">
+                    <div class="grid-header-info">
+                        <span id="gridBrutLabel">—</span>
+                        <span class="grid-year-badge">2026 · 12 Aylık Plan</span>
+                    </div>
+                    <div class="table-scroll-wrapper">
+                        <table class="monthly-table" id="monthlyTable">
+                            <thead>
+                                <tr>
+                                    <th>Ay</th>
+                                    <th>Kümülatif Başlangıç</th>
+                                    <th>Brüt</th>
+                                    <th>SGK İşçi</th>
+                                    <th>İşsizlik</th>
+                                    <th>Vergi Matrahı</th>
+                                    <th class="col-brackets-th">Vergi Dilimleri</th>
+                                    <th>Gelir Vergisi</th>
+                                    <th>GV İndirimi</th>
+                                    <th>Net GV</th>
+                                    <th>Damga Vergisi</th>
+                                    <th>DV İndirimi</th>
+                                    <th>Net DV</th>
+                                    <th>Toplam Kesinti</th>
+                                    <th class="col-net">Net Maaş</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyTableBody">
+                            </tbody>
+                            <tfoot id="monthlyTableFoot">
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 PoldyMobi - Tüm hakları saklıdır.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
